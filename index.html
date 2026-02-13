@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Realtime Chat</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+      crossorigin
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <header class="sidebar__header">
+          <div class="sidebar__profile">
+            <div class="avatar avatar--self" id="selfAvatar">?</div>
+            <div>
+              <p class="sidebar__name" id="selfName">Guest</p>
+              <p class="sidebar__status">Connected</p>
+            </div>
+          </div>
+          <button class="btn btn--ghost" id="changeNameBtn" title="Change name">
+            <span>Edit</span>
+          </button>
+        </header>
+
+        <section class="sidebar__section">
+          <form id="roomForm" class="room-form">
+            <input
+              type="text"
+              id="roomInput"
+              autocomplete="off"
+              placeholder="Start or join a chat"
+            />
+            <button class="btn btn--primary" type="submit">Go</button>
+          </form>
+        </section>
+
+        <section class="sidebar__section sidebar__section--scroll">
+          <ul id="roomsList" class="rooms-list"></ul>
+        </section>
+      </aside>
+
+      <main class="chat">
+        <header class="chat__header">
+          <div class="chat__room-meta">
+            <div class="avatar avatar--room" id="roomAvatar">#</div>
+            <div>
+              <h1 class="chat__room-name" id="roomName">Select a chat</h1>
+              <p class="chat__room-status" id="roomStatus">
+                No room selected
+              </p>
+            </div>
+          </div>
+        </header>
+
+        <section class="chat__messages" id="messages" aria-live="polite"></section>
+
+        <form id="messageForm" class="chat__composer">
+          <input
+            type="text"
+            id="messageInput"
+            autocomplete="off"
+            placeholder="Type a message"
+          />
+          <button class="btn btn--primary" type="submit">Send</button>
+        </form>
+      </main>
+    </div>
+
+    <div id="nameOverlay" class="name-overlay name-overlay--visible">
+      <div class="name-overlay__dialog">
+        <h2>Set your display name</h2>
+        <p>Your name will be shown to everyone in the room.</p>
+        <form id="nameForm">
+          <input
+            type="text"
+            id="nameInput"
+            autocomplete="off"
+            placeholder="e.g. Alex"
+            required
+          />
+          <button class="btn btn--primary" type="submit">Continue</button>
+        </form>
+      </div>
+    </div>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message__bubble">
+          <header class="message__meta">
+            <span class="message__author"></span>
+            <span class="message__time"></span>
+          </header>
+          <p class="message__text"></p>
+        </div>
+      </article>
+    </template>
+
+    <template id="roomTemplate">
+      <li class="rooms-list__item">
+        <button type="button" class="rooms-list__button">
+          <div class="avatar avatar--room">#</div>
+          <div class="rooms-list__details">
+            <span class="rooms-list__name"></span>
+            <span class="rooms-list__last"></span>
+          </div>
+        </button>
+      </li>
+    </template>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/script.js" defer></script>
+  </body>
+</html>
